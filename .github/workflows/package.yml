@@ -37,6 +37,25 @@ jobs:
                 assert(isequal(fileread(installed), fileread(fullfile(files(k).folder, files(k).name))), 'File differs: %s', name);
             end
             matlab.addons.toolbox.uninstallToolbox(info);
+      - name: Check release metadata and source bytes against the repository
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from zipfile import ZipFile
+
+          project = ET.parse("ERStruct.prj").find("configuration")
+          with ZipFile("dist/ERStruct.mltbx") as package:
+              props = ET.fromstring(package.read("metadata/coreProperties.xml"))
+              addon = ET.fromstring(package.read("metadata/addonProperties.xml"))
+              assert props.findtext("{*}version") == project.findtext("param.version"), "Version mismatch"
+              assert addon.findtext("{*}identifier") == project.findtext("param.guid"), "Toolbox ID mismatch"
+              assert addon.findtext(".//{*}author/{*}name") == project.findtext("param.authnamewatermark"), "Author mismatch"
+              sources = {"fsroot/" + f.name: f for f in Path("Source files").glob("*.m")}
+              assert set(sources) == {p for p in package.namelist() if p.startswith("fsroot/") and p.endswith(".m")}
+              for path, f in sources.items():
+                  assert package.read(path) == f.read_bytes(), f"{path} differs from source"
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ERStruct

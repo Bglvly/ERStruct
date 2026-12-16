@@ -54,12 +54,7 @@ Example*</param.exclude.filters>
     <param.compatiblity.linux>true</param.compatiblity.linux>
     <param.compatiblity.matlabonline>true</param.compatiblity.matlabonline>
     <unset>
-      <param.authnamewatermark />
-      <param.email />
-      <param.company />
       <param.screenshot />
-      <param.version />
-      <param.output />
       <param.products.name />
       <param.products.id />
       <param.products.version />
