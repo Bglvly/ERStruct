@@ -1,0 +1,45 @@
+name: Build MATLAB toolbox
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: R2024b
+      - name: Build from the toolbox project and check the installed files
+        uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde # v3.4.1
+        with:
+          command: |
+            project = fullfile(pwd, 'ERStruct.prj');
+            mkdir('dist');
+            package = fullfile(pwd, 'dist', 'ERStruct.mltbx');
+            matlab.addons.toolbox.packageToolbox(project, package);
+            info = matlab.addons.toolbox.installToolbox(package);
+            disp(info);
+            assert(strcmp(info.Version, matlab.addons.toolbox.toolboxVersion(project)));
+            files = dir(fullfile(pwd, 'Source files', '*.m'));
+            assert(~isempty(files));
+            for k = 1:numel(files)
+                [~, name] = fileparts(files(k).name);
+                installed = which(name);
+                assert(~isempty(installed), 'Missing function: %s', name);
+                assert(isequal(fileread(installed), fileread(fullfile(files(k).folder, files(k).name))), 'File differs: %s', name);
+            end
+            matlab.addons.toolbox.uninstallToolbox(info);
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ERStruct
+          path: dist/ERStruct.mltbx
+          if-no-files-found: error
+          retention-days: 7

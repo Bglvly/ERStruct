@@ -1,5 +1,5 @@
 <deployment-project plugin="plugin.toolbox" plugin-version="1.0">
-  <configuration file="D:\Software\MATLAB R2018a\bin\Program\Gene\ERStruct\ERStruct.prj" location="D:\Software\MATLAB R2018a\bin\Program\Gene\ERStruct" name="ERStruct" target="target.toolbox" target-name="Package Toolbox">
+  <configuration file="${PROJECT_ROOT}/ERStruct.prj" location="${PROJECT_ROOT}" name="ERStruct" target="target.toolbox" target-name="Package Toolbox">
     <param.appname>ERStruct</param.appname>
     <param.authnamewatermark>Xu Yuyang</param.authnamewatermark>
     <param.email>xuyy@hku.hk</param.email>
@@ -7,8 +7,8 @@
     <param.summary>ERStruct</param.summary>
     <param.description>A MATLAB toolbox for inferring the number of top informative PCs that capture population structure based on genotype information.</param.description>
     <param.screenshot />
-    <param.version>1.0</param.version>
-    <param.output>${PROJECT_ROOT}\ERStruct.mltbx</param.output>
+    <param.version>1.0.1</param.version>
+    <param.output>${PROJECT_ROOT}/ERStruct.mltbx</param.output>
     <param.products.name />
     <param.products.id />
     <param.products.version />
@@ -81,22 +81,22 @@ Example*</param.exclude.filters>
       <param.compatiblity.matlabonline />
     </unset>
     <fileset.rootdir>
-      <file>${MATLAB_ROOT}\bin\Program\Gene\ERStruct</file>
+      <file>${PROJECT_ROOT}/Source files</file>
     </fileset.rootdir>
     <fileset.rootfiles>
-      <file>${PROJECT_ROOT}\Eigens.m</file>
-      <file>${PROJECT_ROOT}\ERStruct.m</file>
-      <file>${PROJECT_ROOT}\GOE_L12_sim.m</file>
+      <file>${PROJECT_ROOT}/Source files/Eigens.m</file>
+      <file>${PROJECT_ROOT}/Source files/ERStruct.m</file>
+      <file>${PROJECT_ROOT}/Source files/GOE_L12_sim.m</file>
     </fileset.rootfiles>
     <fileset.depfun.included />
     <fileset.depfun.excluded />
     <fileset.package />
     <build-deliverables>
-      <file location="${MATLAB_ROOT}\bin\Program\Gene\ERStruct" name="ERStruct.mltbx" optional="false">D:\Software\MATLAB R2018a\bin\Program\Gene\ERStruct\ERStruct.mltbx</file>
+      <file location="${PROJECT_ROOT}" name="ERStruct.mltbx" optional="false">${PROJECT_ROOT}/ERStruct.mltbx</file>
     </build-deliverables>
     <workflow />
     <matlab>
-      <root>D:\Software\MATLAB R2018a</root>
+      <root>${MATLAB_ROOT}</root>
       <toolboxes>
         <toolbox name="fixedpoint" />
         <toolbox name="matlabcoder" />
