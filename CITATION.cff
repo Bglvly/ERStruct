@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use ERStruct in your research, please cite the paper below."
+title: ERStruct
+type: software
+authors:
+  - family-names: Xu
+    given-names: Yuyang
+version: "1.0.1"
+repository-code: "https://github.com/Bglvly/ERStruct"
+preferred-citation:
+  type: article
+  title: "An eigenvalue ratio approach to inferring population structure from whole genome sequencing data"
+  authors:
+    - family-names: Xu
+      given-names: Yuyang
+    - family-names: Liu
+      given-names: Zhonghua
+    - family-names: Yao
+      given-names: Jianfeng
+  journal: Biometrics
+  year: 2023
+  month: 6
+  volume: 79
+  issue: 2
+  start: 891
+  end: 902
+  doi: "10.1111/biom.13691"
